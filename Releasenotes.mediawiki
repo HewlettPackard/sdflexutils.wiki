@@ -1,0 +1,22 @@
+
+== sdflexutils Releasenotes ==
+
+=== Version 1.1.0 ===
+Enhancements:
+* sdflexutils support for '''Train''' release based sushy library
+
+=== Version 1.0.1 ===
+Fixes:
+* Fixes the json format issue with python3 for firmware update feature.
+
+=== Version 1.0.0 ===
+
+Beginning with Superdome Flex firmware bundle 3.10.164, OpenStack Ironic (Rocky release) with the Ironic hardware type '''sdflex-redfish''' (provided by sdflex-ironic-driver version 1.0.0) and '''sdflexutils''' library (version 1.0.0) using RMC management Redfish features enable the following Superdome Flex specific value add features in addition to the features of Ironic '''redfish''' hardware type .
+
+* Secure boot - enables configuring Secure Boot on the node, OS provisioning, and boot OS in secure boot mode.
+* Directed LAN boot - an alternative to regular LAN (PXE) boot, and is more secure as it enables bare metal to connect and boot from the specified TFTP boot file url only.
+* BIOS settings - provides mechanism to set the specified values for the BIOS parameters.
+* Firmware update - provides a utility to update the complex firmware and nPar firmware.
+* RAID configuration - provides an in-band RAID configuration functionality for both create and delete logical volumes.
+* Hardware disk erase - provides an in-band disk erase functionality with the specified pattern using the respective storage controller utility.
+* OpenStack Ironic '''Rocky''' release support
