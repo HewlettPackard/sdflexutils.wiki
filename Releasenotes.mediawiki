@@ -1,6 +1,23 @@
 
 == sdflexutils Releasenotes ==
 
+=== Version 1.2.2 ===
+Fixes:
+* Missing dependencies in requirements.txt
+* RAID configuration on Adaptec SmartRAID controllers fails when coexisting with StorCLI based controllers
+* Vmedia insertion is failing if Vmedia is disabled on the system
+
+=== Version 1.2.1 ===
+Fixes:
+* Fixes firmware update issue for Superdome Flex 280.
+
+=== Version 1.2.0 ===
+New Features / Enhancements:
+* Support for Superdome Flex 280 server
+* Virtual Media support
+* IO Firmware update using SUM
+* sdflexutils support for '''Ussuri''' release based sushy library
+
 === Version 1.1.0 ===
 Enhancements:
 * sdflexutils support for '''Train''' release based sushy library
