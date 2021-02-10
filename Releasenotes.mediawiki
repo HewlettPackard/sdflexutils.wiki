@@ -3,7 +3,7 @@
 
 === Version 1.2.2 ===
 Fixes:
-* Missing dependencies in requirements.txt
+* Issue in in-band clean steps
 * RAID configuration on Adaptec SmartRAID controllers fails when coexisting with StorCLI based controllers
 * Vmedia insertion is failing if Vmedia is disabled on the system
 
