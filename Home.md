@@ -1,4 +1,4 @@
-'''Welcome to the sflexutils wiki!'''
+'''Welcome to the sdflex-ironic-driver and sflexutils wik!'''
 
 '''sdflexutils''' is a library for interfacing and managing HPE Superdome Flex Servers. This library is used by OpenStack Ironic hardware type '''sdflex-redfish''' for managing Superdome Flex Servers in OpenStack Ironic environment. This hardware type is provided by ‘[https://support.hpe.com/hpsc/doc/public/display?docId=a00038168en_us sdflex-ironic-driver.’].
 
