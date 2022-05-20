@@ -32,7 +32,7 @@ For interfacing with the Superdome Flex Server, use SDFlexClient object:
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_share_type': 'nfs'}
- >>> client_obj.insert_vmedia("nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
+ >>> sdflex_client.insert_vmedia("nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
 Snippets from the redfish response 
  "Image": "nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso"
  "Inserted": true
@@ -40,13 +40,13 @@ Snippets from the redfish response
  "Id": "CD0" 
 '''NOTE: '''<br>
 In client.SDFlexClient, IP is Superdome Flex RMC IP address and  Partition0 is Superdome Flex nPar partition ID
-In client_obj.insert_vmedia, IP in the image url is NFS server IP address and cd0 is the target device  
+In sdflex_client.insert_vmedia, IP in the image url is NFS server IP address and cd0 is the target device  
 
 === 2. Insert virtual media with CIFS protocol ===
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_user_name': 'guest', 'remote_image_user_password': 'guest', 'remote_image_share_type': 'cifs'}
- >>> client_obj.insert_vmedia("cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
+ >>> sdflex_client.insert_vmedia("cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
 Snippets from the redfish response<br>
  "Image": "cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso"
  "Inserted": true
@@ -55,13 +55,13 @@ Snippets from the redfish response<br>
 '''NOTE: '''<br>
 
 In client.SDFlexClient, IP is Superdome Flex RMC IP address and Partition0 is Superdome Flex nPar partition ID<br>
-In client_obj.insert_vmedia, IP in the image url is CIFS server IP address and cd0 is the target device<br>
+In sdflex_client.insert_vmedia, IP in the image url is CIFS server IP address and cd0 is the target device<br>
 In data, remote_image_user_name is to be set with cifs user name and remote_image_user_password is cifs user password<br>
 
 3. Eject virtual media
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
- >>> client_obj.eject_vmedia("cd0")
+ >>> sdflex_client.eject_vmedia("cd0")
 
 Snippets from the redfish response<br> 
  "Image": null
