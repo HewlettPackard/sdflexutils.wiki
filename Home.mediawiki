@@ -30,7 +30,7 @@ For interfacing with the Superdome Flex Server, use SDFlexClient object:
 === 1. Insert virtual media with NFS protocol ===
 
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_share_type': 'nfs'}
  >>> sdflex_client.insert_vmedia("nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
 Snippets from the redfish response 
@@ -44,7 +44,7 @@ In sdflex_client.insert_vmedia, IP in the image url is NFS server IP address and
 
 === 2. Insert virtual media with CIFS protocol ===
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_user_name': 'guest', 'remote_image_user_password': 'guest', 'remote_image_share_type': 'cifs'}
  >>> sdflex_client.insert_vmedia("cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
 Snippets from the redfish response<br>
@@ -60,7 +60,7 @@ In data, remote_image_user_name is to be set with cifs user name and remote_imag
 
 3. Eject virtual media
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.eject_vmedia("cd0")
 
 Snippets from the redfish response<br> 
@@ -71,7 +71,7 @@ Snippets from the redfish response<br>
 
 === 3. Get host power status ===
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.get_host_power_status()
 Response
  'OFF'
