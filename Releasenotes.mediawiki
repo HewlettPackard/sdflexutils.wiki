@@ -4,7 +4,7 @@
 === Version 1.4.2 ===
 
 New Features / Enhancements:
-* Get vmedia device status to get the status if the given vmedia device
+* Get vmedia device status. This is to get the status of the given vmedia device
 
 === Version 1.4.1 ===
 
