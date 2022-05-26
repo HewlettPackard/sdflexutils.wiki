@@ -22,6 +22,7 @@ Install sdflexutils PyPI module:
 
 == Prerequisites ==
 
+Python3
 For inserting virtual media, images should be hosted either on NFS server or CIFS server 
 
 == Usage Examples==
@@ -65,7 +66,7 @@ In client.SDFlexClient, IP is Superdome Flex RMC IP address and Partition0 is Su
 In sdflex_client.insert_vmedia, IP in the image url is CIFS server IP address and cd0 is the target device<br>
 In data, remote_image_user_name is to be set with cifs user name and remote_image_user_password is cifs user password<br>
 
-3. Eject virtual media
+=== 3. Eject virtual media ===
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.eject_vmedia("cd0")
