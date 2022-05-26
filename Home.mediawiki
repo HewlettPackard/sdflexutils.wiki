@@ -4,8 +4,9 @@
 
 '''sdflexutils''' library can also be used independently (without OpenStack Ironic) to perform the following tasks remotely on the Superdome Flex systems.
 
-* Insert Virtual media
-* Eject Virtual media
+* Insert virtual media
+* Eject virtual media
+* Get virtual media device status
 * Power operations 
 * Boot device setting (pxe, hdd, cd, etc..)
 * Enable / Disable Secure boot 
@@ -30,9 +31,16 @@ For interfacing with the Superdome Flex Server, use SDFlexClient object:
 === 1. Insert virtual media with NFS protocol ===
 
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_share_type': 'nfs'}
  >>> sdflex_client.insert_vmedia("nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
+ >>> sdflex_client.get_vmedia_device_status("cd0")
+
+Snippets from the redfish response
+ "Image": "nfs://10.10.1.20/home/ubuntu/nfsfolder/bp-SuperdomeFlex-2021-10-04-00.iso"
+ "Inserted": true
+ "TransferProtocolType": "NFS"
+ "Id": "CD0"
 
 '''NOTE: '''<br>
 In client.SDFlexClient, IP is Superdome Flex RMC IP address and  Partition0 is Superdome Flex nPar partition ID
@@ -40,9 +48,16 @@ In sdflex_client.insert_vmedia, IP in the image url is NFS server IP address and
 
 === 2. Insert virtual media with CIFS protocol ===
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> data = {'remote_image_user_name': 'guest', 'remote_image_user_password': 'guest', 'remote_image_share_type': 'cifs'}
  >>> sdflex_client.insert_vmedia("cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso", "cd0", data)
+ >>> sdflex_client.get_vmedia_device_status("cd0")
+
+Snippets from the redfish response
+ "Image": "cifs://10.10.1.20/home/ubuntu/cifsfolder/bp-SuperdomeFlex-2021-10-04-00.iso"
+ "Inserted": true
+ "TransferProtocolType": "CIFS"
+ "Id": "CD0"
 
 '''NOTE: '''<br>
 
@@ -52,13 +67,30 @@ In data, remote_image_user_name is to be set with cifs user name and remote_imag
 
 3. Eject virtual media
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.eject_vmedia("cd0")
+ >>> sdflex_client.get_vmedia_device_status("cd0")
 
-=== 3. Get host power status ===
+Snippets from the redfish response
+ "Image": null
+ "Inserted": false
+ "TransferMethod": null
+ "Id": "CD0"
+
+=== 4. Get vmedia device status ===
  >>> from sdflexutils import client
- >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'Administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client.get_get_vmedia_device_status("cd0")
+
+Snippets from the redfish response
+ "Image": null
+ "Inserted": false
+ "TransferMethod": null
+ "Id": "CD0"
+
+=== 5. Get host power status ===
+ >>> from sdflexutils import client
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.get_host_power_status()
 Response
  'OFF'
-
