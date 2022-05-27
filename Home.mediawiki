@@ -81,7 +81,7 @@ Snippets from the redfish response
 === 4. Get vmedia device status ===
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
- >>> sdflex_client.get_get_vmedia_device_status("cd0")
+ >>> sdflex_client.get_vmedia_device_status("cd0")
 
 Snippets from the redfish response
  "Image": null
