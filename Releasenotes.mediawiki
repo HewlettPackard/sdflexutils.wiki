@@ -1,6 +1,12 @@
 
 == sdflexutils Releasenotes ==
 
+=== Version 1.5.0 ===
+
+New Features / Enhancements:
+* OpenStack Ironic '''Zed''' release support
+* Sushy version'''4.3.x''' support
+
 === Version 1.4.2 ===
 
 New Features / Enhancements:
