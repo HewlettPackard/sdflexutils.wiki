@@ -89,7 +89,22 @@ Snippets from the redfish response
  "TransferMethod": null
  "Id": "CD0"
 
-=== 5. Get host power status ===
+=== 5. Get vmedia status ===
+ >>> from sdflexutils import client
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client.get_vmedia_status()
+Response
+ False
+
+=== 6. Enable vmedia ===
+ >>> from sdflexutils import client
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client.enable_vmedia(True)
+ >>> sdflex_client.get_vmedia_status()
+Response
+ True
+
+=== 7. Get host power status ===
  >>> from sdflexutils import client
  >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
  >>> sdflex_client.get_host_power_status()
