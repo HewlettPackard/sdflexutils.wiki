@@ -7,6 +7,7 @@
 * Insert virtual media
 * Eject virtual media
 * Get virtual media device status
+* Enable / Disable virtual media
 * Power operations 
 * Boot device setting (pxe, hdd, cd, etc..)
 * Enable / Disable Secure boot 
