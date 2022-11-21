@@ -111,3 +111,20 @@ Response
  >>> sdflex_client.get_host_power_status()
 Response
  'OFF'
+
+=== 8. get_secure_boot_mode() ===
+ >>> from sdflexutils import client
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client.get_secure_boot_mode()
+Response
+ False
+
+=== 9. set_secure_boot_mode() ===
+ >>> from sdflexutils import client
+ >>> sdflex_client = client.SDFlexClient('https://10.10.1.57', 'administrator', 'password', 'redfish/v1/Systems/Partition0')
+ >>> sdflex_client.set_secure_boot_mode(True)
+ >>> sdflex_client.get_vmedia_status()
+Response
+ False
+Response for get_vmedia_status() after reboot / power sycle
+ True
