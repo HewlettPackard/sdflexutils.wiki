@@ -1,6 +1,12 @@
 
 == sdflexutils Releasenotes ==
 
+=== Version 1.5.1 ===
+
+New Features / Enhancements:
+* Enable get_pending_bios_settings()
+* Enable get_product_name() for Superdome Flex systems
+
 === Version 1.5.0 ===
 
 New Features / Enhancements:
